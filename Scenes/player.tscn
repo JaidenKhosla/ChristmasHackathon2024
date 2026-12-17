@@ -1,6 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://grqt4iot2xol"]
+[gd_scene format=3 uid="uid://grqt4iot2xol"]
 
-[ext_resource type="Script" path="res://Scenes/player.gd" id="1_wqw2h"]
+[ext_resource type="Script" uid="uid://dfo3y12y6xq8u" path="res://Scenes/player.gd" id="1_wqw2h"]
 [ext_resource type="Texture2D" uid="uid://b5vq8p8p2p3bg" path="res://Assets/Images/idle.png" id="2_4ovd8"]
 [ext_resource type="Texture2D" uid="uid://bxt7s5nwttnsj" path="res://Assets/Images/idle2.png" id="2_5fq3y"]
 [ext_resource type="Texture2D" uid="uid://cvsptv8na1ft8" path="res://Assets/Images/jump1.png" id="4_lxns4"]
@@ -18,7 +18,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("2_4ovd8")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Idle",
 "speed": 5.0
 }, {
@@ -26,7 +26,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_lxns4")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Jumping",
 "speed": 0.1
 }, {
@@ -40,7 +40,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_5o5jm")
 }],
-"loop": false,
+"loop": 0,
 "name": &"Walking",
 "speed": 10.0
 }, {
@@ -48,7 +48,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("7_2mh63")
 }],
-"loop": false,
+"loop": 0,
 "name": &"dead",
 "speed": 0.1
 }, {
@@ -56,7 +56,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_7kged")
 }],
-"loop": false,
+"loop": 0,
 "name": &"squished",
 "speed": 0.1
 }]
@@ -68,30 +68,30 @@ height = 266.0
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fbkom"]
 size = Vector2(96, 232)
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" unique_id=995823050]
 script = ExtResource("1_wqw2h")
 
-[node name="Body" type="Node2D" parent="."]
+[node name="Body" type="Node2D" parent="." unique_id=440828881]
 
-[node name="Sprite2D" type="AnimatedSprite2D" parent="Body"]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Body" unique_id=807663637]
 scale = Vector2(6, 6)
 sprite_frames = SubResource("SpriteFrames_xtrno")
 animation = &"Idle"
 
-[node name="Head" type="Area2D" parent="Body"]
+[node name="Head" type="Area2D" parent="Body" unique_id=1450615982]
 collision_layer = 3
 collision_mask = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head" unique_id=108559724]
 position = Vector2(9, 35)
 shape = SubResource("CapsuleShape2D_eswlq")
 debug_color = Color(0.550755, 4.81308e-08, 0.309009, 0.42)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=911411497]
 position = Vector2(-18, 74)
 shape = SubResource("RectangleShape2D_fbkom")
 
-[node name="WalkingTimer" type="Timer" parent="."]
+[node name="WalkingTimer" type="Timer" parent="." unique_id=501578340]
 wait_time = 0.3
 autostart = true
 
