@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://k2lmmtkr5ky0"]
+
+[ext_resource type="Script" path="res://Scenes/gift.gd" id="1_7n5qj"]
+[ext_resource type="Texture2D" uid="uid://bilrexc4i4yty" path="res://Assets/Images/Gifts/greenGift.png" id="2_bokji"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_odxfl"]
+radius = 42.0
+
+[node name="Gift" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_7n5qj")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(3, 3)
+texture = ExtResource("2_bokji")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_odxfl")

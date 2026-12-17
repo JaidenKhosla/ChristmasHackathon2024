@@ -1,0 +1,147 @@
+[gd_scene load_steps=3 format=3 uid="uid://csl4chtbp7hv7"]
+
+[ext_resource type="Script" path="res://Scenes/main_menu.gd" id="1_fljh7"]
+[ext_resource type="Texture2D" uid="uid://b4c1xap2rurnk" path="res://Assets/Images/mainMenu.png" id="1_snsju"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fljh7")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_snsju")
+region_rect = Rect2(0, 0, 128, 128)
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.184
+anchor_right = 0.996
+anchor_bottom = 0.356
+offset_left = -5.0
+offset_top = 0.199982
+offset_right = -0.39209
+offset_bottom = -0.199997
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[center]Christmas Mayhem[/center]"
+fit_content = true
+
+[node name="ButtonGroup" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -139.0
+offset_top = -75.0
+offset_right = 139.0
+offset_bottom = 227.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="Play" type="Button" parent="ButtonGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Play"
+
+[node name="INFO" type="Button" parent="ButtonGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Tutorial"
+
+[node name="Quit" type="Button" parent="ButtonGroup"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 75
+text = "Quit"
+
+[node name="Info" type="NinePatchRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -484.0
+offset_top = -305.0
+offset_right = 484.0
+offset_bottom = 306.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_snsju")
+
+[node name="OhNo" type="RichTextLabel" parent="Info"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 72.0
+offset_right = 4.0
+offset_bottom = 182.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 100
+bbcode_enabled = true
+text = "[center]OH NO![/center]"
+
+[node name="Info" type="RichTextLabel" parent="Info"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 85.0
+offset_top = 197.0
+offset_right = -81.0
+offset_bottom = 437.0
+grow_horizontal = 2
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+text = "Santa is fed up with all the annoying kids and has decided to throw away all of the presents. You've been selected by the CTF (Christmas Task Force) to retrieve all the gifts to save Christmas!
+
+During your mission, you will collect all the presents falling out of Santa's sleigh. Watch out as Santa came prepared with bombs.
+
+W, Space, or up arrow to JUMP
+A or left arrow to go LEFT
+D or right arrow to go RIGHT
+C or down arrow to fall faster.
+
+Santa also drops random boxes sometimes, so be on the lookout for them...
+Each time you don't catch a present or hit a bomb, a child stops believing in the magic of Christmas! -PS DON'T TOUCH HIS SLEIGH!"
+fit_content = true
+
+[node name="IMREADY" type="Button" parent="Info"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -160.0
+offset_right = 228.0
+offset_bottom = -92.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 50
+text = "I'm Ready!"
+
+[connection signal="pressed" from="ButtonGroup/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="ButtonGroup/INFO" to="." method="_on_info_pressed"]
+[connection signal="pressed" from="ButtonGroup/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Info/IMREADY" to="." method="_on_imready_pressed"]

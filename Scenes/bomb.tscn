@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dwevi3bcfiouq"]
+
+[ext_resource type="Script" path="res://Scenes/bomb.gd" id="1_jy30i"]
+[ext_resource type="Texture2D" uid="uid://dtast6pgdtwxn" path="res://Assets/Images/bomb.png" id="2_eyyrg"]
+[ext_resource type="Texture2D" uid="uid://cx3wjwqmrfefa" path="res://Assets/Images/explosion1.png" id="3_igpt1"]
+[ext_resource type="Texture2D" uid="uid://8cd8ic7gy8r0" path="res://Assets/Images/explosion.png" id="4_qsrac"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ab670"]
+radius = 84.0952
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a2rw4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_eyyrg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_igpt1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qsrac")
+}],
+"loop": false,
+"name": &"default",
+"speed": 9.0
+}]
+
+[node name="Bomb" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_jy30i")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(0.5, 0.5)
+shape = SubResource("CircleShape2D_ab670")
+
+[node name="AnimatedSprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3.5, 3.196)
+sprite_frames = SubResource("SpriteFrames_a2rw4")

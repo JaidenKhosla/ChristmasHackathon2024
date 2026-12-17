@@ -1,0 +1,101 @@
+[gd_scene load_steps=12 format=3 uid="uid://grqt4iot2xol"]
+
+[ext_resource type="Script" path="res://Scenes/player.gd" id="1_wqw2h"]
+[ext_resource type="Texture2D" uid="uid://b5vq8p8p2p3bg" path="res://Assets/Images/idle.png" id="2_4ovd8"]
+[ext_resource type="Texture2D" uid="uid://bxt7s5nwttnsj" path="res://Assets/Images/idle2.png" id="2_5fq3y"]
+[ext_resource type="Texture2D" uid="uid://cvsptv8na1ft8" path="res://Assets/Images/jump1.png" id="4_lxns4"]
+[ext_resource type="Texture2D" uid="uid://bxv6g8wifnwyv" path="res://Assets/Images/walking1.png" id="4_n5hl2"]
+[ext_resource type="Texture2D" uid="uid://b4nsgyktd12kr" path="res://Assets/Images/walking3.png" id="5_5o5jm"]
+[ext_resource type="Texture2D" uid="uid://cxj015n1yh0be" path="res://Assets/Images/headless.png" id="7_2mh63"]
+[ext_resource type="Texture2D" uid="uid://egrxvqk31kr6" path="res://Assets/Images/squished.png" id="8_7kged"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xtrno"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_5fq3y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_4ovd8")
+}],
+"loop": false,
+"name": &"Idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_lxns4")
+}],
+"loop": false,
+"name": &"Jumping",
+"speed": 0.1
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_4ovd8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_n5hl2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5o5jm")
+}],
+"loop": false,
+"name": &"Walking",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_2mh63")
+}],
+"loop": false,
+"name": &"dead",
+"speed": 0.1
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_7kged")
+}],
+"loop": false,
+"name": &"squished",
+"speed": 0.1
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eswlq"]
+radius = 89.0
+height = 266.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fbkom"]
+size = Vector2(96, 232)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_wqw2h")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="Body"]
+scale = Vector2(6, 6)
+sprite_frames = SubResource("SpriteFrames_xtrno")
+animation = &"Idle"
+
+[node name="Head" type="Area2D" parent="Body"]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body/Head"]
+position = Vector2(9, 35)
+shape = SubResource("CapsuleShape2D_eswlq")
+debug_color = Color(0.550755, 4.81308e-08, 0.309009, 0.42)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-18, 74)
+shape = SubResource("RectangleShape2D_fbkom")
+
+[node name="WalkingTimer" type="Timer" parent="."]
+wait_time = 0.3
+autostart = true
+
+[connection signal="kill" from="." to="." method="_on_kill"]
+[connection signal="squish" from="." to="." method="_on_squish"]
+[connection signal="body_entered" from="Body/Head" to="." method="_on_head_body_entered"]
+[connection signal="timeout" from="WalkingTimer" to="." method="_on_walking_timer_timeout"]

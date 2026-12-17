@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://5cunnxykwfql"]
+
+[ext_resource type="Script" path="res://Scenes/heart.gd" id="1_enmje"]
+[ext_resource type="Texture2D" uid="uid://co4lyuruinmux" path="res://Assets/Images/heart.png" id="2_sgslt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w05yc"]
+radius = 30.0
+
+[node name="HEART" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_enmje")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 0.862745, 1, 1)
+scale = Vector2(3.5, 3.5)
+texture = ExtResource("2_sgslt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3)
+shape = SubResource("CircleShape2D_w05yc")

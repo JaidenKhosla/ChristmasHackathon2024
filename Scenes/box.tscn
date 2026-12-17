@@ -1,0 +1,46 @@
+[gd_scene load_steps=6 format=3 uid="uid://be5fdebam0k33"]
+
+[ext_resource type="Script" path="res://Scenes/box.gd" id="1_cbo8b"]
+[ext_resource type="Texture2D" uid="uid://bxulwnyhy338b" path="res://Assets/Images/box.png" id="1_psj7u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4hh8d"]
+size = Vector2(124, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_63sl8"]
+size = Vector2(100, 16.6818)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0130"]
+size = Vector2(132, 19)
+
+[node name="Box" type="CharacterBody2D"]
+scale = Vector2(1.1, 1.1)
+script = ExtResource("1_cbo8b")
+
+[node name="BoxSprite" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("1_psj7u")
+
+[node name="Hitbox" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_4hh8d")
+
+[node name="BoxHit" type="Area2D" parent="."]
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BoxHit"]
+position = Vector2(0, 59.8409)
+shape = SubResource("RectangleShape2D_63sl8")
+debug_color = Color(0.840528, 0.00113338, 0.921966, 0.42)
+
+[node name="GiftBox" type="Area2D" parent="."]
+collision_layer = 7
+collision_mask = 7
+priority = 10
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GiftBox"]
+position = Vector2(-1, -57.5)
+shape = SubResource("RectangleShape2D_b0130")
+debug_color = Color(0.921465, 5.56391e-05, 0.691114, 0.42)
+
+[connection signal="body_entered" from="BoxHit" to="." method="_on_box_hit_body_entered"]
+[connection signal="body_entered" from="GiftBox" to="." method="_on_gift_box_body_entered"]

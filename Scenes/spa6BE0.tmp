@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://weplx1ok8p6l"]
+
+[ext_resource type="Script" path="res://Scenes/spawner.gd" id="1_btdco"]
+[ext_resource type="Texture2D" uid="uid://d2wp31wfgi5wq" path="res://icon.svg" id="1_uf2fd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeerp"]
+size = Vector2(325, 20)
+
+[node name="SPAWNER" type="CharacterBody2D"]
+script = ExtResource("1_btdco")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.38281, 0.272321)
+texture = ExtResource("1_uf2fd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_eeerp")

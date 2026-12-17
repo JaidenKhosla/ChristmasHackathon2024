@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://b8xmm7ukbvti8"]
+
+[ext_resource type="Script" path="res://Scenes/main.gd" id="1_kslkt"]
+[ext_resource type="PackedScene" uid="uid://grqt4iot2xol" path="res://Scenes/player.tscn" id="1_u7vas"]
+[ext_resource type="PackedScene" uid="uid://weplx1ok8p6l" path="res://Scenes/spawner.tscn" id="3_br748"]
+[ext_resource type="Texture2D" uid="uid://pgdqyjjmtq28" path="res://Assets/Images/backdrop.png" id="4_ylo8i"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ptxe5"]
+distance = -68.0
+
+[node name="Main" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_kslkt")
+
+[node name="Backdrop" type="TextureRect" parent="."]
+offset_left = -1221.0
+offset_top = -910.0
+offset_right = 1235.0
+offset_bottom = 493.0
+texture = ExtResource("4_ylo8i")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -311)
+zoom = Vector2(0.5, 0.5)
+
+[node name="Player" parent="." instance=ExtResource("1_u7vas")]
+
+[node name="WallCollisions" type="StaticBody2D" parent="."]
+collision_layer = 137
+collision_mask = 137
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="WallCollisions"]
+polygon = PackedVector2Array(-1160, -1019, -1152, 397, 1151, 382, 1155, -1019, 1208, -1045, 1193, 439, -1212, 439, -1212, -1094, 1212, -1057, 1136, -1019)
+
+[node name="Floor" type="Area2D" parent="."]
+collision_layer = 15
+collision_mask = 15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(23, 322)
+shape = SubResource("WorldBoundaryShape2D_ptxe5")
+
+[node name="SPAWNER" parent="." instance=ExtResource("3_br748")]
+position = Vector2(41, -844)
+
+[node name="DROPS" type="Node2D" parent="."]
+
+[node name="BOXES" type="Node2D" parent="."]
+
+[connection signal="body_entered" from="Floor" to="." method="_on_floor_body_entered"]

@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://weplx1ok8p6l"]
+
+[ext_resource type="Script" path="res://Scenes/spawner.gd" id="1_btdco"]
+[ext_resource type="Texture2D" uid="uid://x3ui8begkf6n" path="res://Assets/Images/sleigh-1.png" id="2_yoi03"]
+[ext_resource type="Texture2D" uid="uid://dexwja68tkbah" path="res://Assets/Images/sleigh-2.png" id="3_x4516"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vuy5n"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yoi03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_x4516")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eeerp"]
+size = Vector2(401, 244)
+
+[node name="SPAWNER" type="CharacterBody2D"]
+collision_layer = 136
+collision_mask = 136
+script = ExtResource("1_btdco")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_vuy5n")
+autoplay = "default"
+frame_progress = 0.608023
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1.5, 0)
+shape = SubResource("RectangleShape2D_eeerp")
+
+[node name="Firerate" type="Timer" parent="."]
+autostart = true
+
+[node name="DropPos" type="Node2D" parent="."]
+
+[node name="Drop1" type="Marker2D" parent="DropPos"]
+position = Vector2(-90, 14)
+
+[node name="Drop2" type="Marker2D" parent="DropPos"]
+position = Vector2(0, 13)
+
+[node name="Drop3" type="Marker2D" parent="DropPos"]
+position = Vector2(103, 14)
+
+[node name="KillBox" type="Area2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="KillBox"]
+polygon = PackedVector2Array(-171, 16, -153, -4, -143, -4, -142, -32, -127, -56, -107, -80, -80, -84, -51, -89, 63, -90, 103, -80, 128, -58, 135, -38, 140, -11, 155, -5, 164, 5, 167, 18, 162, 35, 162, 58, 175, 86, 178, 108, 182, 121, -185, 115, -174, 80, -159, 30)
+
+[connection signal="timeout" from="Firerate" to="." method="_on_firerate_timeout"]
+[connection signal="body_entered" from="KillBox" to="." method="_on_kill_box_body_entered"]
