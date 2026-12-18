@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797551788|121974195';
+const CACHE_VERSION = '1797552041|374898304';
 /** @type {string} */
 const CACHE_PREFIX = 'Christmas Mayhem-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
